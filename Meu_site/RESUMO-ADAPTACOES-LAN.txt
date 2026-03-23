@@ -1,0 +1,166 @@
+📋 RESUMO DE ADAPTAÇÃO PARA LAN
+================================
+
+✅ ALTERAÇÕES NO DJANGO (Backend)
+─────────────────────────────────
+📁 backend/notes_app/settings.py
+   • ALLOWED_HOSTS = ['*']  (aceita qualquer host)
+   • CORS_ALLOW_ALL_ORIGINS = True  (habilita CORS)
+   
+🎯 Comando para rodar:
+   python manage.py runserver 0.0.0.0:8000
+
+
+✅ ALTERAÇÕES NO REACT (Frontend)
+──────────────────────────────────
+📁 frontend/src/config/api.js (NOVO)
+   • Detecta automaticamente IP local
+   • Usa URL correta para API
+   • Função getAPIBaseURL() detecta o host
+   
+📁 frontend/src/context/AuthContext.jsx
+   • Usa API_BASE_URL dinâmica
+   
+📁 frontend/src/context/NotesContext.jsx
+   • Usa API_BASE_URL dinâmica
+
+🎯 Comando para rodar:
+   npm run dev -- --host 0.0.0.0
+
+
+✅ SCRIPTS DE INICIALIZAÇÃO (NOVOS)
+────────────────────────────────────
+📁 start-lan.bat
+   • Windows CMD
+   • Detecta IP automaticamente
+   • Inicia backend e frontend
+
+📁 start-lan.ps1
+   • Windows PowerShell
+   • Colorido e informativo
+   
+📁 start-lan.sh
+   • Linux/Mac
+   • Detecta IP automaticamente
+
+
+✅ DOCUMENTAÇÃO (NOVOS ARQUIVOS)
+─────────────────────────────────
+📁 README.md (ATUALIZADO)
+   • Visão geral completa
+   • Instruções de uso
+   
+📁 GUIA-ACESSO-LAN.md
+   • Guia COMPLETO (50+ seções)
+   • Troubleshooting detalhado
+   • Exemplos práticos
+   
+📁 QUICK-START-LAN.md
+   • Versão resumida
+   • Apenas comandos essenciais
+   
+📁 frontend/.env.example
+   • Variáveis de ambiente
+
+
+✅ FERRAMENTAS
+──────────────
+📁 test-lan.py
+   • Verifica estrutura completa
+   • Testa disponibilidade de portas
+   • Valida configurações
+
+
+═══════════════════════════════════════
+
+🚀 COMO USAR
+────────────
+
+1️⃣ Windows CMD:
+   start-lan.bat
+
+2️⃣ Windows PowerShell:
+   Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+   .\start-lan.ps1
+
+3️⃣ Linux/Mac:
+   bash start-lan.sh
+
+4️⃣ Manual:
+   Terminal 1: cd backend && python manage.py runserver 0.0.0.0:8000
+   Terminal 2: cd frontend && npm run dev -- --host 0.0.0.0
+
+
+═══════════════════════════════════════
+
+📱 ACESSAR DO CELULAR
+─────────────────────
+
+1. Abra o terminal/prompt
+2. Digite: ipconfig (Windows) ou ip addr (Linux)
+3. Encontre seu IPv4 (ex: 192.168.1.100)
+4. No celular: http://192.168.1.100:5173
+
+
+═══════════════════════════════════════
+
+🔓 FIREWALL (Se Necessário)
+────────────────────────────
+
+Windows PowerShell (Admin):
+   New-NetFirewallRule -DisplayName "Django 8000" -Direction Inbound -LocalPort 8000 -Protocol TCP -Action Allow
+   New-NetFirewallRule -DisplayName "Vite 5173" -Direction Inbound -LocalPort 5173 -Protocol TCP -Action Allow
+
+Linux:
+   sudo ufw allow 8000
+   sudo ufw allow 5173
+
+
+═══════════════════════════════════════
+
+📊 FLUXO DE CONEXÃO
+───────────────────
+
+CELULAR/OUTRO PC
+        ↓
+Acessa: http://192.168.1.100:5173
+        ↓
+React Frontend detecta IP: 192.168.1.100
+        ↓
+Requisições para: http://192.168.1.100:8000/api/
+        ↓
+Django Backend processa e retorna dados
+        ↓
+Frontend renderiza e exibe no celular
+
+
+═══════════════════════════════════════
+
+📋 CHECKLIST
+────────────
+
+Antes de iniciar:
+  ☐ Backend e Frontend terminados
+  ☐ Ambiente virtual criado (.venv)
+  ☐ Dependências instaladas
+  ☐ Banco de dados migrado
+  ☐ WiFi funcionando
+  ☐ Firewall aberto (portas 8000 e 5173)
+
+Ao iniciar:
+  ☐ Script detecta e exibe seu IP
+  ☐ Backend rodando em http://IP:8000
+  ☐ Frontend rodando em http://IP:5173
+  ☐ Celular na mesma rede WiFi
+  ☐ Celular acessa http://IP:5173
+  ☐ Login/Registro funciona
+  ☐ CRUD de notas funciona
+
+
+═══════════════════════════════════════
+
+🎉 PRONTO PARA USAR!
+
+Execute um dos scripts acima e comece a usar seu sistema em qualquer dispositivo da rede.
+
+Para mais detalhes: veja GUIA-ACESSO-LAN.md
